@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Legends of the Lost Kingdom</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">2D ACTION RPG · BROWSER-PROTOTYP</p>
+      <h1>⚔ Legends of the Lost Kingdom</h1>
+      <p class="subtitle">Erkunde das Königreich, sammle Ausrüstung und stelle dich dem Wächter.</p>
+    </div>
+    <div class="top-stats">
+      <span id="zoneName">Wald von Eldoria</span>
+      <span id="levelLabel">Level 1</span>
+      <span id="goldLabel">0 Gold</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="game-column">
+      <div class="canvas-wrap">
+        <canvas id="game" width="960" height="540" aria-label="Spielwelt"></canvas>
+        <div class="toast" id="toast" role="status"></div>
+      </div>
+      <div class="controls">
+        <span><kbd>A</kbd>/<kbd>D</kbd> oder <kbd>←</kbd>/<kbd>→</kbd> Bewegen</span>
+        <span><kbd>Space</kbd> Springen</span>
+        <span><kbd>J</kbd> Angriff</span>
+        <span><kbd>K</kbd> Spezial</span>
+        <span><kbd>E</kbd> Interagieren</span>
+        <span><kbd>I</kbd> Inventar</span>
+      </div>
+      <div class="mobile-controls" aria-label="Touch-Steuerung">
+        <button data-hold="a">◀</button><button data-tap="jump">SPRUNG</button>
+        <button data-tap="attack">ANGRIFF</button><button data-tap="special">SPEZIAL</button>
+        <button data-hold="d">▶</button>
+      </div>
+      <div class="progress-row">
+        <div class="meter"><label>LEBEN <b id="hpText">100 / 100</b></label><div><i id="hpBar"></i></div></div>
+        <div class="meter"><label>ERFAHRUNG <b id="xpText">0 / 100</b></label><div><i id="xpBar"></i></div></div>
+        <div class="meter"><label>SPEZIALENERGIE <b id="manaText">100%</b></label><div><i id="manaBar"></i></div></div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <nav class="tabs">
+        <button class="tab active" data-panel="heroPanel">Held</button>
+        <button class="tab" data-panel="inventoryPanel">Inventar</button>
+        <button class="tab" data-panel="questPanel">Quests</button>
+        <button class="tab" data-panel="worldPanel">Welt</button>
+      </nav>
+
+      <section id="heroPanel" class="panel active">
+        <h2>Dein Held</h2>
+        <div class="hero-card">
+          <div class="avatar">🛡️</div>
+          <div><strong>Wanderer von Eldoria</strong><small id="heroLevel">Level 1 · 0 XP</small></div>
+        </div>
+        <div class="stat-grid">
+          <div><small>Angriff</small><b id="attackStat">12</b></div>
+          <div><small>Verteidigung</small><b id="defenseStat">0</b></div>
+          <div><small>Gold</small><b id="goldStat">0</b></div>
+          <div><small>Gebiet</small><b id="areaStat">Wald</b></div>
+        </div>
+        <h3>Ausgerüstet</h3>
+        <p class="equipment-line">⚔️ Waffe: <b id="weaponName">Holzschwert</b></p>
+        <p class="equipment-line">🛡 Rüstung: <b id="armorName">Reisekleidung</b></p>
+        <div class="hint">Tipp: Besiege Gegner, um Erfahrung und Gold zu sammeln. Öffne Truhen mit <kbd>E</kbd>.</div>
+      </section>
+
+      <section id="inventoryPanel" class="panel">
+        <h2>Inventar & Ausrüstung</h2>
+        <div class="equip-slots">
+          <div>⚔️ <span>Waffe</span><b id="weaponSlot">Holzschwert</b></div>
+          <div>🛡 <span>Rüstung</span><b id="armorSlot">Reisekleidung</b></div>
+        </div>
+        <h3>Gegenstände</h3>
+        <div id="inventoryList" class="inventory-list"></div>
+        <p class="hint">Wähle einen Gegenstand aus, um ihn zu benutzen oder auszurüsten.</p>
+      </section>
+
+      <section id="questPanel" class="panel">
+        <h2>Aufgaben</h2>
+        <div id="questList"></div>
+        <div class="hint">Quests aktualisieren sich, während du die Welt erkundest.</div>
+      </section>
+
+      <section id="worldPanel" class="panel">
+        <h2>Weltkarte</h2>
+        <div class="map-card">
+          <div class="map-node current" id="mapForest">🌲<small>Eldoria</small></div>
+          <div class="map-link"></div>
+          <div class="map-node locked" id="mapCave">⛰️<small>Kristallhöhle</small></div>
+          <div class="map-link"></div>
+          <div class="map-node locked" id="mapCastle">🏰<small>Finsterburg</small></div>
+        </div>
+        <p id="worldDescription">Ein friedlicher Wald, in dem sich Schleime und Goblins herumtreiben.</p>
+        <button id="travelButton" class="primary" disabled>Zum nächsten Gebiet reisen</button>
+        <p class="hint">Besiege den Waldwächter, um die Kristallhöhle freizuschalten. Finde dort den Schlüssel für Finsterburg.</p>
+      </section>
+
+      <div class="log-box">
+        <h3>Abenteuer-Log</h3>
+        <div id="log" aria-live="polite"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>Prototyp · Alles läuft lokal in deinem Browser · Fortschritt wird während der Sitzung gespeichert.</footer>
+  <script src="game.js"></script>
+</body>
+</html>
